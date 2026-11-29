@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>أهدافي — متتبع الأهداف السنوية</title>
+<meta name="description" content="حدد أهدافك الكبيرة، قسّمها لمراحل، وتابع تقدمك بحلقات متحركة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f1116; --card:#191d26; --line:rgba(255,255,255,.07);
+  --gold:#f5c542; --gold2:#d99e12; --text:#f7f8fc; --dim:#8d93a5; --ok:#4ade80; --r:22px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:'Tajawal','Rubik',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;
+  background-image:radial-gradient(550px 360px at 88% -5%,rgba(245,197,66,.09),transparent 60%),radial-gradient(450px 340px at 0% 105%,rgba(74,222,128,.06),transparent 60%)}
+.wrap{max-width:430px;margin:0 auto;padding:20px 16px 100px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.logo{display:flex;gap:10px;align-items:center}
+.logo .dot{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,var(--gold),var(--gold2));display:grid;place-items:center;box-shadow:0 6px 18px rgba(245,197,66,.3)}
+.logo .dot svg{width:20px;height:20px}
+.logo h1{font-size:22px;font-weight:900}
+.logo small{display:block;font-size:10.5px;color:var(--dim)}
+.year-pill{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:7px 13px;font-size:11.5px;color:var(--gold);font-weight:800}
+
+.year-progress{background:linear-gradient(145deg,var(--card),#1d212d);border:1px solid var(--line);border-radius:var(--r);padding:17px;margin-bottom:18px}
+.year-progress .row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px}
+.year-progress h2{font-size:13.5px;font-weight:800}
+.year-progress .pct{font-size:12px;color:var(--gold);font-weight:900;font-variant-numeric:tabular-nums}
+.ybar{height:9px;background:rgba(255,255,255,.07);border-radius:6px;overflow:hidden}
+.ybar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold2),var(--gold));border-radius:6px;transition:width .8s cubic-bezier(.34,1.2,.64,1)}
+.year-progress .lbl{font-size:10.5px;color:var(--dim);margin-top:7px}
+
+.goal{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:13px;animation:fade .3s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+.goal-top{display:flex;gap:13px;align-items:center;margin-bottom:12px}
+.gring{position:relative;width:58px;height:58px;flex-shrink:0}
+.gring svg{transform:rotate(-90deg)}
+.gring .bgc{fill:none;stroke:rgba(255,255,255,.08);stroke-width:5.5}
+.gring .fgc{fill:none;stroke-width:5.5;stroke-linecap:round;transition:stroke-dashoffset .7s cubic-bezier(.34,1.2,.64,1)}
+.gring .p{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;font-weight:900}
+.goal .inf{flex:1;min-width:0}
+.goal .inf b{display:block;font-size:15px;font-weight:800}
+.goal .inf span{font-size:11px;color:var(--dim)}
+.goal .ctl{display:flex;gap:5px}
+.goal .ctl button{width:32px;height:32px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--gold);font-size:16px;cursor:pointer;font-family:inherit}
+.milestones{border-top:1px dashed rgba(255,255,255,.08);padding-top:10px}
+.mile{display:flex;align-items:center;gap:9px;padding:6px 0;font-size:12.5px}
+.mile .dotm{width:18px;height:18px;border-radius:50%;border:2px solid var(--dim);cursor:pointer;flex-shrink:0;display:grid;place-items:center;transition:.2s}
+.mile.done .dotm{background:var(--ok);border-color:var(--ok)}
+.mile.done .dotm::after{content:"✓";font-size:10px;color:#0a120b;font-weight:900}
+.mile.done .mtxt{text-decoration:line-through;color:var(--dim)}
+.mile .mtxt{flex:1}
+.mile .mdel{background:none;border:0;color:var(--dim);cursor:pointer;opacity:.35;font-size:10px;font-family:inherit}
+.addmile{display:flex;gap:7px;margin-top:8px}
+.addmile input{flex:1;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:10px;padding:8px 11px;color:var(--text);font-family:inherit;font-size:12px;outline:none}
+.addmile button{background:rgba(245,197,66,.14);border:1px solid rgba(245,197,66,.3);color:var(--gold);border-radius:10px;padding:8px 13px;font-family:inherit;font-weight:800;font-size:12px;cursor:pointer}
+.goal-del{text-align:left;margin-top:8px}
+.goal-del button{background:none;border:0;color:var(--dim);font-size:10.5px;font-family:inherit;cursor:pointer;opacity:.45}
+.goal-del button:hover{color:#f87171;opacity:1}
+.empty{text-align:center;padding:36px 20px;color:var(--dim)}
+.empty .big{font-size:46px;margin-bottom:10px}
+.empty p{font-size:13.5px;line-height:1.9}
+
+.fab{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:20;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#241c05;border:0;font-family:inherit;font-weight:900;font-size:15px;padding:14px 34px;border-radius:16px;cursor:pointer;box-shadow:0 8px 24px rgba(245,197,66,.35)}
+.modal{position:fixed;inset:0;background:rgba(6,7,10,.78);backdrop-filter:blur(6px);z-index:40;display:none;align-items:flex-end;justify-content:center}
+.modal.on{display:flex}
+.sheet{background:#161a23;border:1px solid var(--line);border-radius:24px 24px 0 0;padding:24px 20px 34px;width:100%;max-width:430px;animation:up .35s cubic-bezier(.34,1.3,.64,1)}
+@keyframes up{from{transform:translateY(60px);opacity:0}}
+.sheet h3{font-size:16.5px;font-weight:900;margin-bottom:16px}
+.field{margin-bottom:13px}
+.field label{display:block;font-size:12px;color:var(--dim);margin-bottom:6px;font-weight:700}
+.field input{width:100%;background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:13px;padding:12px 14px;color:var(--text);font-family:inherit;font-size:14px;outline:none}
+.field input:focus{border-color:var(--gold)}
+.emojiPick{display:flex;gap:6px;flex-wrap:wrap}
+.emojiPick button{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.3);font-size:19px;cursor:pointer}
+.emojiPick button.sel{border-color:var(--gold);background:rgba(245,197,66,.14)}
+.row{display:flex;gap:10px;margin-top:8px}
+.btn{flex:1;border:0;font-family:inherit;cursor:pointer;border-radius:14px;font-weight:900;padding:13px;font-size:14px}
+.btn-main{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#241c05}
+.btn-ghost{background:rgba(255,255,255,.06);color:var(--dim)}
+footer{text-align:center;color:var(--dim);font-size:11px;padding-top:14px;opacity:.8}
+@media(min-width:431px){body{display:flex;justify-content:center}.wrap{width:430px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">
+      <div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="#241c05" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="#241c05"/></svg></div>
+      <div><h1>أهدافي</h1><small>الصورة الكبيرة</small></div>
+    </div>
+    <div class="year-pill" id="yearPill"></div>
+  </header>
+
+  <div class="year-progress">
+    <div class="row"><h2>السنة عدّت قد إيه؟ 📅</h2><span class="pct" id="yearPct">0%</span></div>
+    <div class="ybar"><i id="yearBar" style="width:0%"></i></div>
+    <div class="lbl" id="yearLbl"></div>
+  </div>
+
+  <div id="list"></div>
+  <button class="fab" id="addBtn">+ هدف جديد</button>
+  <footer>هدف من غير خطة مجرد أمنية 🎯</footer>
+</div>
+
+<div class="modal" id="modal">
+  <div class="sheet">
+    <h3>هدف جديد</h3>
+    <div class="field"><label>الهدف</label><input id="gName" placeholder="مثال: أحفظ 10 أجزاء، أوصل لوزن 75" maxlength="60"></div>
+    <div class="field"><label>أيقونة</label><div class="emojiPick" id="emojiPick"></div></div>
+    <div class="field"><label>الفئة</label><input id="gCat" placeholder="دين، صحة، شغل، تعلم…" maxlength="20"></div>
+    <div class="row">
+      <button class="btn btn-ghost" id="cancelBtn">إلغاء</button>
+      <button class="btn btn-main" id="saveBtn">حفظ</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const EMOJIS=['🎯','📚','💪','🕌','💰','🌍','🧠','❤️','🚀','🎓','🏆','🌱'];
+let picked=EMOJIS[0];
+let S=JSON.parse(localStorage.getItem('ahdafy')||'null')||{goals:[]};
+const save=()=>localStorage.setItem('ahdafy',JSON.stringify(S));
+const esc=s=>s.replace(/</g,'&lt;');
+const COLS=['#f5c542','#4ade80','#60a5fa','#f472b6','#fb923c','#a78bfa'];
+const CIRC=2*Math.PI*24;
+const monthsAR=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+
+$('#emojiPick').innerHTML=EMOJIS.map((e,i)=>`<button class="${i===0?'sel':''}" data-e="${e}">${e}</button>`).join('');
+$('#emojiPick').onclick=e=>{const b=e.target.closest('button');if(!b)return;picked=b.dataset.e;document.querySelectorAll('#emojiPick button').forEach(x=>x.classList.toggle('sel',x===b))};
+
+function pct(g){
+  if(!g.miles.length)return g.manual||0;
+  const d=g.miles.filter(m=>m.done).length;
+  return Math.round((d/g.miles.length)*100);
+}
+function renderYear(){
+  const now=new Date(),y0=new Date(now.getFullYear(),0,1),y1=new Date(now.getFullYear()+1,0,1);
+  const p=Math.round((now-y0)/(y1-y0)*100);
+  const left=Math.ceil((y1-now)/864e5);
+  $('#yearPill').textContent='🗓 '+now.getFullYear();
+  $('#yearPct').textContent=p+'%';
+  $('#yearBar').style.width=p+'%';
+  $('#yearLbl').textContent='فاضل '+left+' يوم على نهاية السنة — استغلهم صح';
+}
+function render(){
+  renderYear();
+  const el=$('#list');
+  if(!S.goals.length){
+    el.innerHTML=`<div class="empty"><div class="big">🏔️</div><p>مفيش أهداف لسه.<br>حط ٣-٥ أهداف كبيرة للسنة، وقسّم كل واحد لمراحل صغيرة.</p></div>`;
+    return;
+  }
+  el.innerHTML=S.goals.map((g,i)=>{
+    const p=pct(g),c=COLS[i%COLS.length];
+    return `<div class="goal" data-id="${g.id}">
+      <div class="goal-top">
+        <div class="gring">
+          <svg width="58" height="58" viewBox="0 0 58 58">
+            <circle class="bgc" cx="29" cy="29" r="24"/>
+            <circle class="fgc" cx="29" cy="29" r="24" stroke="${c}" stroke-dasharray="${CIRC}" stroke-dashoffset="${CIRC*(1-p/100)}"/>
+          </svg>
+          <div class="p" style="color:${c}">${p}%</div>
+        </div>
+        <div class="inf"><b>${g.icon} ${esc(g.name)}</b><span>${esc(g.cat)||'عام'} · ${g.miles.filter(m=>m.done).length}/${g.miles.length} مرحلة</span></div>
+      </div>
+      <div class="milestones">
+        ${g.miles.map((m,mi)=>`<div class="mile ${m.done?'done':''}"><div class="dotm" data-a="tog" data-mi="${mi}"></div><div class="mtxt">${esc(m.name)}</div><button class="mdel" data-a="mdel" data-mi="${mi}">حذف</button></div>`).join('')}
+        <div class="addmile"><input placeholder="+ مرحلة جديدة…" data-mi-input maxlength="50"><button data-a="addmile">ضيف</button></div>
+      </div>
+      <div class="goal-del"><button data-a="gdel">حذف الهدف</button></div>
+    </div>`;
+  }).join('');
+}
+$('#list').onclick=e=>{
+  const card=e.target.closest('.goal');if(!card)return;
+  const g=S.goals.find(x=>x.id===+card.dataset.id);if(!g)return;
+  const a=e.target.closest('[data-a]')?.dataset.a;if(!a)return;
+  if(a==='tog'){const m=g.miles[+e.target.closest('[data-mi]').dataset.mi];m.done=!m.done}
+  else if(a==='mdel'){g.miles.splice(+e.target.closest('[data-mi]').dataset.mi,1)}
+  else if(a==='addmile'){
+    const inp=card.querySelector('[data-mi-input]');const v=inp.value.trim();if(!v)return;
+    g.miles.push({name:v,done:false});
+  }
+  else if(a==='gdel'){if(!confirm('تحذف "'+g.name+'" بمراحله؟'))return;S.goals=S.goals.filter(x=>x.id!==g.id)}
+  save();render();
+  if(a==='tog'&&navigator.vibrate)navigator.vibrate(15);
+};
+$('#list').onkeydown=e=>{if(e.key==='Enter'&&e.target.matches('[data-mi-input]')){e.preventDefault();e.target.closest('.addmile').querySelector('button').click()}};
+$('#addBtn').onclick=()=>{$('#gName').value='';$('#gCat').value='';$('#modal').classList.add('on')};
+$('#cancelBtn').onclick=()=>$('#modal').classList.remove('on');
+$('#modal').onclick=e=>{if(e.target.id==='modal')$('#modal').classList.remove('on')};
+$('#saveBtn').onclick=()=>{
+  const n=$('#gName').value.trim();if(!n)return;
+  S.goals.unshift({id:Date.now(),name:n,icon:picked,cat:$('#gCat').value.trim(),miles:[],manual:0});
+  save();$('#modal').classList.remove('on');render();
+};
+render();
+</script>
+</body>
+</html>
